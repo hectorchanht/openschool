@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0a0a0b">
 <title>OpenSchool — the joy of gaining knowledge</title>
-<meta name="description" content="OpenSchool is the one front door of Dawn's Open* halls — a school whose product is the joy of gaining knowledge. Ship at the beginning; the canon keeps filling forever.">
+<meta name="description" content="OpenSchool is the one front door of Dawn's Open* halls — a school whose product is the joy of gaining knowledge. The door is open and the canon is on the shelves.">
 <meta property="og:title" content="OpenSchool — the joy of gaining knowledge">
-<meta property="og:description" content="OpenSchool is the one front door of Dawn's Open* halls — a school whose product is the joy of gaining knowledge. Ship at the beginning; the canon keeps filling forever.">
+<meta property="og:description" content="OpenSchool is the one front door of Dawn's Open* halls — a school whose product is the joy of gaining knowledge. The door is open and the canon is on the shelves.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://openschool.dawnstudio.app/">
 <meta property="og:site_name" content="OpenSchool">
@@ -17,18 +17,19 @@
 <meta property="og:image:alt" content="OpenSchool — Dawn Studio">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="OpenSchool — the joy of gaining knowledge">
-<meta name="twitter:description" content="OpenSchool is the one front door of Dawn's Open* halls — a school whose product is the joy of gaining knowledge. Ship at the beginning; the canon keeps filling forever.">
+<meta name="twitter:description" content="OpenSchool is the one front door of Dawn's Open* halls — a school whose product is the joy of gaining knowledge. The door is open and the canon is on the shelves.">
 <meta name="twitter:image" content="https://openschool.dawnstudio.app/og.png">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
+<link rel="canonical" href="https://openschool.dawnstudio.app/">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#0a0a0b;--surface:#141416;--surface2:#1c1c1f;--text:#f5f2ea;--muted:#a7a29a;--border:#2a2a2e;--accent:#f5c86b;--accent-ink:#1a1405}
+:root{--bg:#0a0a0b;--surface:#141416;--surface2:#1c1c1f;--text:#f5f2ea;--muted:#a7a29a;--border:#2a2a2e;--accent:#f5c86b;--accent-ink:#1a1405;--radius:16px}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
 .wrap{max-width:880px;margin:0 auto;padding:0 20px;width:100%;min-width:0}
 header.site{position:sticky;top:0;z-index:10;background:rgba(10,10,11,.92);border-bottom:1px solid var(--border)}
 header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px}
@@ -39,7 +40,7 @@ header.site .wrap{display:flex;align-items:center;justify-content:space-between;
 .headlinks a{color:var(--muted);text-decoration:none;font-size:14px}
 .headlinks a:hover{color:var(--text)}
 .langbtn{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer;max-width:100%}
-.hero{padding:72px 0 48px;text-align:left}
+.hero{padding:64px 0 40px;text-align:left}
 .kicker{color:var(--accent);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px;margin-bottom:16px}
 h1{font-size:clamp(30px,6vw,52px);line-height:1.15;font-weight:800;overflow-wrap:break-word}
 .hero p.lede{margin-top:20px;font-size:clamp(16px,2.6vw,20px);color:var(--muted);max-width:640px;overflow-wrap:break-word}
@@ -52,13 +53,32 @@ section p+p{margin-top:12px}
 ul,ol{padding-left:22px}
 li{margin:8px 0}
 li b,section p b{color:var(--text)}
-.cards{display:grid;grid-template-columns:1fr;gap:12px;margin-top:6px}
-@media(min-width:640px){.cards{grid-template-columns:1fr 1fr}}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px;min-width:0}
-.card h3{font-size:16px;margin-bottom:6px}
-.card p{font-size:15px}
-.card a{color:var(--accent);text-decoration:none;font-weight:600}
 blockquote{border-left:3px solid var(--accent);padding:4px 0 4px 16px;margin:14px 0;color:var(--text);font-size:17px;overflow-wrap:break-word}
+.gain{background:var(--surface);border:1px solid var(--accent);border-radius:var(--radius);padding:22px;min-width:0}
+.gain .glabel{color:var(--accent);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12px}
+.gain h3{font-size:clamp(19px,3.4vw,24px);margin:8px 0 6px;overflow-wrap:break-word}
+.gain p{color:var(--muted);overflow-wrap:break-word}
+.cta{display:inline-block;margin-top:16px;background:var(--accent);color:var(--accent-ink);font-weight:700;text-decoration:none;border-radius:999px;padding:12px 22px;font-size:16px;max-width:100%}
+.cta:hover{filter:brightness(1.07)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin-top:6px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;min-width:0;display:flex;flex-direction:column;gap:6px}
+.card h3{font-size:16px;overflow-wrap:break-word}
+.card p{font-size:15px;flex:1}
+.card a{color:var(--accent);text-decoration:none;font-weight:600}
+.chip{display:inline-block;align-self:flex-start;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:600;max-width:100%;overflow-wrap:break-word}
+.chip.live{background:var(--accent);color:var(--accent-ink)}
+.chip.soon{background:var(--surface2);color:var(--muted);border:1px solid var(--border)}
+.chip.kind{background:var(--surface2);color:var(--text);border:1px solid var(--border);font-weight:500}
+.cardrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.searchrow{display:flex;flex-direction:column;gap:12px;margin:4px 0 16px}
+.searchrow label{font-weight:600}
+.searchrow input{background:var(--surface);border:1px solid var(--border);border-radius:12px;color:var(--text);font-size:16px;padding:12px 14px;width:100%;min-width:0}
+.searchrow input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.fbtn{background:var(--surface2);color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer;max-width:100%}
+.fbtn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.countline{font-size:14px;color:var(--muted)}
+[hidden]{display:none!important}
 footer.site{border-top:1px solid var(--border);padding:30px 0 44px;margin-top:20px}
 footer.site .wrap{display:flex;flex-direction:column;gap:8px}
 footer.site a{color:var(--muted);text-decoration:none}
@@ -71,22 +91,166 @@ html[lang="zh-Hant"] [data-lang="zh"]{display:block}
 html[lang="zh-Hant"] [data-lang="en"]{display:none}
 html[lang="zh-Hant"] span[data-lang="zh"]{display:inline}
 html[lang="zh-Hant"] span[data-lang="en"]{display:none}
+html[lang="zh-Hant"] .chip[data-lang="zh"],html[lang="zh-Hant"] .cta[data-lang="zh"]{display:inline-block}
 span[data-lang="zh"]{display:none}
 </style>
-  <link rel="canonical" href="https://openschool.dawnstudio.app/">
 </head>
 <body>
 <header class="site"><div class="wrap">
 <a class="brand" href="/"><img src="/favicon-32.png" alt="OpenSchool logo"><span>OpenSchool</span></a>
-<div class="headlinks"><a href="https://dawnstudio.app/">Dawn Studio</a><button class="langbtn" onclick="setLang(document.documentElement.lang==='zh-Hant'?'en':'zh')">繁中</button></div>
+<div class="headlinks"><a href="https://dawnstudio.app/">Dawn Studio</a><button class="langbtn" id="langbtn" type="button">繁中</button></div>
 </div></header>
 <main class="wrap">
 <div class="hero">
 <div class="kicker">Dawn Studio</div>
 <h1><span data-lang="en">The joy of gaining knowledge</span><span data-lang="zh">知識嘅快樂</span></h1>
 <p class="lede"><span data-lang="en">One front door to every Dawn hall of learning. OpenSchool's product is a feeling: the joy of continuously gaining knowledge — so strong you never feel bored, and you always come away with something.</span><span data-lang="zh">Dawn 所有學堂嘅唯一大門。OpenSchool 嘅產品係一種感覺：持續獲得知識嘅快樂 — 強到唔會悶，每次都一定有收穫。</span></p>
-<div class="status"><span data-lang="en">STATUS — <b>Founding — founded 2026-11-21 · hub live first · halls converting to real apps</b></span><span data-lang="zh">狀態 — <b>創建中 — 2026-11-21 創立 · 大門率先上線 · 各學堂陸續轉成真 app</b></span></div>
+<div class="status"><span data-lang="en">STATUS — <b>Hub v1 live · the door is open and the canon is on the shelves · 2 halls are real apps · 4 founding editions live, converting to apps</b></span><span data-lang="zh">狀態 — <b>大門 v1 上線 · 典籍已經上架 · 2 間學堂係真 app · 4 間創校版上線、轉緊做 app</b></span></div>
 </div>
+
+<section aria-labelledby="gain-h">
+<h2 id="gain-h"><span data-lang="en">Today's Gain</span><span data-lang="zh">今日收穫</span></h2>
+<div class="gain">
+<div class="glabel"><span data-lang="en">One gain, every day</span><span data-lang="zh">每日一收穫</span></div>
+<h3 id="gain-title"><span data-lang="en">Start anywhere on the shelf</span><span data-lang="zh">由書架任何一格開始</span></h3>
+<p id="gain-blurb"><span data-lang="en">The shelf below holds the canon that exists today — pick anything and come away with something.</span><span data-lang="zh">下面書架放住今日已經存在嘅典籍 — 隨便揀一樣，保證有收穫。</span></p>
+<a class="cta" id="gain-cta" href="#shelf"><span data-lang="en">Browse the shelf</span><span data-lang="zh">行下書架</span></a>
+</div>
+</section>
+
+<section aria-labelledby="halls-h">
+<h2 id="halls-h"><span data-lang="en">The Halls</span><span data-lang="zh">學堂</span></h2>
+<p><span data-lang="en">Every hall has its own door, and every door is open. Two halls are already real apps; the rest are live in their founding editions and converting, one by one.</span><span data-lang="zh">每間學堂有自己道門，度度門都開住。兩間已經係真 app；其餘以創校版上線，逐間轉緊。</span></p>
+<div class="cards" style="margin-top:16px">
+<article class="card">
+<div class="cardrow"><span class="chip live"><span data-lang="en">Real app · live</span><span data-lang="zh">真 app · 已上線</span></span></div>
+<h3>OpenTeacher</h3>
+<p><span data-lang="en">Everything you want to learn, handed to you — OpenSchool's guide and teaching engine.</span><span data-lang="zh">你想學嘅嘢，親手交俾你 — OpenSchool 嘅嚮導同教學引擎。</span></p>
+<a href="https://openteacher.dawnstudio.app/"><span data-lang="en">Enter OpenTeacher →</span><span data-lang="zh">入 OpenTeacher →</span></a>
+</article>
+<article class="card">
+<div class="cardrow"><span class="chip live"><span data-lang="en">Real app · live</span><span data-lang="zh">真 app · 已上線</span></span></div>
+<h3>OpenPaper <span data-lang="en">論文館</span></h3>
+<p><span data-lang="en">Dawn's open research-paper line — the papers, in full text.</span><span data-lang="zh">Dawn 嘅開放論文線 — 論文，全文上架。</span></p>
+<a href="https://openpaper.dawnstudio.app/"><span data-lang="en">Enter OpenPaper →</span><span data-lang="zh">入 OpenPaper →</span></a>
+</article>
+<article class="card">
+<div class="cardrow"><span class="chip soon"><span data-lang="en">Founding edition live · app in conversion</span><span data-lang="zh">創校版上線 · 轉緊做 app</span></span></div>
+<h3>OpenLanguage</h3>
+<p><span data-lang="en">Learn any language through songs you love.</span><span data-lang="zh">透過你鍾意嘅歌，學任何語言。</span></p>
+<a href="https://openlanguage.dawnstudio.app/"><span data-lang="en">Enter OpenLanguage →</span><span data-lang="zh">入 OpenLanguage →</span></a>
+</article>
+<article class="card">
+<div class="cardrow"><span class="chip soon"><span data-lang="en">Founding edition live · app in conversion</span><span data-lang="zh">創校版上線 · 轉緊做 app</span></span></div>
+<h3>OpenLaw</h3>
+<p><span data-lang="en">The law everyone needs, in the plainest language.</span><span data-lang="zh">每個人都需要嘅法律，用最淺白嘅語言講。</span></p>
+<a href="https://openlaw.dawnstudio.app/"><span data-lang="en">Enter OpenLaw →</span><span data-lang="zh">入 OpenLaw →</span></a>
+</article>
+<article class="card">
+<div class="cardrow"><span class="chip soon"><span data-lang="en">Founding edition live · app in conversion</span><span data-lang="zh">創校版上線 · 轉緊做 app</span></span></div>
+<h3>OpenHealth</h3>
+<p><span data-lang="en">Birth, aging, sickness and death — in the plainest language.</span><span data-lang="zh">生老病死 — 用最淺白嘅語言講。</span></p>
+<a href="https://openhealth.dawnstudio.app/"><span data-lang="en">Enter OpenHealth →</span><span data-lang="zh">入 OpenHealth →</span></a>
+</article>
+<article class="card">
+<div class="cardrow"><span class="chip soon"><span data-lang="en">Founding edition live · app in conversion</span><span data-lang="zh">創校版上線 · 轉緊做 app</span></span></div>
+<h3>OpenBible</h3>
+<p><span data-lang="en">Opening and dissecting the most influential book in human history.</span><span data-lang="zh">打開同拆解人類史上最有影響力嗰本書。</span></p>
+<a href="https://openbible.dawnstudio.app/"><span data-lang="en">Enter OpenBible →</span><span data-lang="zh">入 OpenBible →</span></a>
+</article>
+</div>
+</section>
+
+<section id="shelf" aria-labelledby="shelf-h">
+<h2 id="shelf-h"><span data-lang="en">The Shelf — the vault, shelved</span><span data-lang="zh">書架 — 典籍上架</span></h2>
+<p><span data-lang="en">OpenSchool's seed foundation is the <b>vault</b> — Dawn's canon. This is the canon that exists today, on the shelf: the founding collections, the full-text papers, and the doors to the wider canon. It never stops growing.</span><span data-lang="zh">OpenSchool 嘅種子根基係 <b>vault</b> — Dawn 嘅典籍。呢度係今日已經存在、上咗架嘅典籍：創校收藏、全文論文，同通往更大典籍嘅門。佢永遠keep住長大。</span></p>
+<div class="searchrow">
+<label for="shelf-q"><span data-lang="en">Search the shelf</span><span data-lang="zh">搜尋書架</span></label>
+<input id="shelf-q" type="search" autocomplete="off" placeholder="Try “law”, “papers”, “classics”…" data-en-ph="Try “law”, “papers”, “classics”…" data-zh-ph="試下打「法律」、「論文」、「經典」…">
+<div class="filters" role="group" aria-label="Filter by hall">
+<button class="fbtn" type="button" data-filter="all" aria-pressed="true"><span data-lang="en">All</span><span data-lang="zh">全部</span></button>
+<button class="fbtn" type="button" data-filter="openteacher" aria-pressed="false">OpenTeacher</button>
+<button class="fbtn" type="button" data-filter="openpaper" aria-pressed="false">OpenPaper</button>
+<button class="fbtn" type="button" data-filter="opentriad" aria-pressed="false">OpenTriad</button>
+<button class="fbtn" type="button" data-filter="openlaw" aria-pressed="false">OpenLaw</button>
+<button class="fbtn" type="button" data-filter="openhealth" aria-pressed="false">OpenHealth</button>
+<button class="fbtn" type="button" data-filter="openbible" aria-pressed="false">OpenBible</button>
+<button class="fbtn" type="button" data-filter="openinsurance" aria-pressed="false">OpenInsurance</button>
+<button class="fbtn" type="button" data-filter="canon" aria-pressed="false"><span data-lang="en">Canon doors</span><span data-lang="zh">典籍之門</span></button>
+</div>
+<p class="countline"><span data-lang="en"><span class="shown-count">11</span> on the shelf</span><span data-lang="zh">書架上有 <span class="shown-count">11</span> 格</span></p>
+</div>
+<div class="cards" id="shelf-grid">
+<article class="card shelf-item" data-hall="openpaper" data-search="openpaper papers 論文館 論文 research full text">
+<div class="cardrow"><span class="chip kind"><span data-lang="en">Papers · full text</span><span data-lang="zh">論文 · 全文</span></span><span class="chip kind">OpenPaper</span></div>
+<h3><span data-lang="en">OpenPaper — the papers, in full</span><span data-lang="zh">OpenPaper — 論文全文</span></h3>
+<p><span data-lang="en">Dawn's open research-paper line. Every paper shelved here is readable in full text — no abstracts-only teasing.</span><span data-lang="zh">Dawn 嘅開放論文線。呢度每一篇論文都睇到全文 — 唔係得摘要吊胃口。</span></p>
+<a href="https://openpaper.dawnstudio.app/"><span data-lang="en">Read the papers →</span><span data-lang="zh">睇論文 →</span></a>
+</article>
+<article class="card shelf-item" data-hall="opentriad" data-search="opentriad cards 三合 founding pack world">
+<div class="cardrow"><span class="chip kind"><span data-lang="en">Canon cards · 69</span><span data-lang="zh">典籍卡 · 69</span></span><span class="chip kind">OpenTriad</span></div>
+<h3><span data-lang="en">OpenTriad — founding card packs</span><span data-lang="zh">OpenTriad — 創校卡包</span></h3>
+<p><span data-lang="en">The founding canon in card form: packs v1 + v2, 69 cards that built a world — the seed the school opened with.</span><span data-lang="zh">卡片形態嘅創校典籍：v1 + v2 卡包，69 張卡起咗一個世界 — 學校開門嘅種子。</span></p>
+<a href="https://opentriad.dawnstudio.app/"><span data-lang="en">Open the packs →</span><span data-lang="zh">開卡包 →</span></a>
+</article>
+<article class="card shelf-item" data-hall="openteacher" data-search="openteacher pedagogy playbook teaching 教學">
+<div class="cardrow"><span class="chip kind"><span data-lang="en">Playbook · teaching canon</span><span data-lang="zh">手冊 · 教學典籍</span></span><span class="chip kind">OpenTeacher</span></div>
+<h3><span data-lang="en">The Pedagogy Playbook</span><span data-lang="zh">教學手冊</span></h3>
+<p><span data-lang="en">The teaching layer's own canon — how OpenTeacher teaches, checks, and hands knowledge over. The engine behind the guide.</span><span data-lang="zh">教學層自己嘅典籍 — OpenTeacher 點教、點驗、點交知識。嚮導背後嘅引擎。</span></p>
+<a href="https://openteacher.dawnstudio.app/"><span data-lang="en">Meet the teacher →</span><span data-lang="zh">見下老師 →</span></a>
+</article>
+<article class="card shelf-item" data-hall="openlaw" data-search="openlaw law 法律 founding pack cards">
+<div class="cardrow"><span class="chip kind"><span data-lang="en">Canon cards · 8</span><span data-lang="zh">典籍卡 · 8</span></span><span class="chip kind">OpenLaw</span></div>
+<h3><span data-lang="en">OpenLaw — founding pack</span><span data-lang="zh">OpenLaw — 創校卡包</span></h3>
+<p><span data-lang="en">Eight founding cards of everyday law, in the plainest language — the first shelf of the law hall.</span><span data-lang="zh">八張日常法律創校卡，用最淺白嘅語言 — 法律學堂嘅第一格書架。</span></p>
+<a href="https://openlaw.dawnstudio.app/"><span data-lang="en">Open the pack →</span><span data-lang="zh">開卡包 →</span></a>
+</article>
+<article class="card shelf-item" data-hall="openhealth" data-search="openhealth health 健康 founding pack cards birth aging sickness death">
+<div class="cardrow"><span class="chip kind"><span data-lang="en">Canon cards · 8</span><span data-lang="zh">典籍卡 · 8</span></span><span class="chip kind">OpenHealth</span></div>
+<h3><span data-lang="en">OpenHealth — founding pack</span><span data-lang="zh">OpenHealth — 創校卡包</span></h3>
+<p><span data-lang="en">Eight founding cards on birth, aging, sickness and death — the first shelf of the health hall.</span><span data-lang="zh">八張講生老病死嘅創校卡 — 健康學堂嘅第一格書架。</span></p>
+<a href="https://openhealth.dawnstudio.app/"><span data-lang="en">Open the pack →</span><span data-lang="zh">開卡包 →</span></a>
+</article>
+<article class="card shelf-item" data-hall="openbible" data-search="openbible bible 聖經 founding pack cards">
+<div class="cardrow"><span class="chip kind"><span data-lang="en">Canon cards · 10</span><span data-lang="zh">典籍卡 · 10</span></span><span class="chip kind">OpenBible</span></div>
+<h3><span data-lang="en">OpenBible — founding pack</span><span data-lang="zh">OpenBible — 創校卡包</span></h3>
+<p><span data-lang="en">Ten founding cards opening the most influential book in human history — the first shelf of the Bible hall.</span><span data-lang="zh">十張創校卡，打開人類史上最有影響力嗰本書 — 聖經學堂嘅第一格書架。</span></p>
+<a href="https://openbible.dawnstudio.app/"><span data-lang="en">Open the pack →</span><span data-lang="zh">開卡包 →</span></a>
+</article>
+<article class="card shelf-item" data-hall="openinsurance" data-search="openinsurance insurance 保險 founding pack trap cards">
+<div class="cardrow"><span class="chip kind"><span data-lang="en">Canon cards · 11</span><span data-lang="zh">典籍卡 · 11</span></span><span class="chip kind">OpenInsurance</span></div>
+<h3><span data-lang="en">OpenInsurance — founding pack + trap cards</span><span data-lang="zh">OpenInsurance — 創校卡包 + 陷阱卡</span></h3>
+<p><span data-lang="en">Eight founding cards on insurance, plus three trap cards — the fine print, made plain before it costs you.</span><span data-lang="zh">八張保險創校卡，加三張陷阱卡 — 喺細字呃你之前，講清楚俾你聽。</span></p>
+<a href="https://openinsurance.dawnstudio.app/"><span data-lang="en">Open the pack →</span><span data-lang="zh">開卡包 →</span></a>
+</article>
+<article class="card shelf-item" data-hall="canon" data-search="canon dawn studio canon 典籍 collection">
+<div class="cardrow"><span class="chip kind"><span data-lang="en">Collection</span><span data-lang="zh">收藏</span></span><span class="chip kind">Dawn Studio</span></div>
+<h3><span data-lang="en">The Dawn Canon</span><span data-lang="zh">Dawn 典籍</span></h3>
+<p><span data-lang="en">The studio's own canon shelf at dawnstudio.app — the wider library the school draws from.</span><span data-lang="zh">Dawn Studio 自己嘅典籍架 — 學校背後更大嘅圖書館。</span></p>
+<a href="https://dawnstudio.app/canon"><span data-lang="en">Visit the canon →</span><span data-lang="zh">去典籍架 →</span></a>
+</article>
+<article class="card shelf-item" data-hall="canon" data-search="opencanon canon of canons 典籍之典">
+<div class="cardrow"><span class="chip kind"><span data-lang="en">Canon door</span><span data-lang="zh">典籍之門</span></span><span class="chip kind">OpenCanon</span></div>
+<h3>OpenCanon</h3>
+<p><span data-lang="en">The canon of canons — which books earn a place on the shelf, and why.</span><span data-lang="zh">典籍之典 — 邊啲書值得上架，點解。</span></p>
+<a href="https://opencanon.dawnstudio.app/"><span data-lang="en">Enter OpenCanon →</span><span data-lang="zh">入 OpenCanon →</span></a>
+</article>
+<article class="card shelf-item" data-hall="canon" data-search="openclassics classics 經典 tao te ching diamond sutra">
+<div class="cardrow"><span class="chip kind"><span data-lang="en">Canon door</span><span data-lang="zh">典籍之門</span></span><span class="chip kind">OpenClassics</span></div>
+<h3>OpenClassics</h3>
+<p><span data-lang="en">The classics, opened — the old books, read properly, in the open.</span><span data-lang="zh">經典，打開嚟讀 — 舊書，認真讀，公開讀。</span></p>
+<a href="https://openclassics.dawnstudio.app/"><span data-lang="en">Enter OpenClassics →</span><span data-lang="zh">入 OpenClassics →</span></a>
+</article>
+<article class="card shelf-item" data-hall="canon" data-search="openbook book 書 one book at a time">
+<div class="cardrow"><span class="chip kind"><span data-lang="en">Canon door</span><span data-lang="zh">典籍之門</span></span><span class="chip kind">OpenBook</span></div>
+<h3>OpenBook</h3>
+<p><span data-lang="en">One book at a time, opened properly — every book a small course in itself.</span><span data-lang="zh">一次一本書，認真打開 — 每本書都係一課。</span></p>
+<a href="https://openbook.dawnstudio.app/"><span data-lang="en">Enter OpenBook →</span><span data-lang="zh">入 OpenBook →</span></a>
+</article>
+</div>
+<p class="countline" id="shelf-empty" hidden><span data-lang="en">Nothing on the shelf matches — try another word, or clear the filter.</span><span data-lang="zh">書架冇嘢啱 — 試下其他字，或者清除篩選。</span></p>
+</section>
+
 <section><h2><span data-lang="en">What it is</span><span data-lang="zh">呢個係咩</span></h2>
 <div data-lang="en"><p>All the Open* products get <b>one front door</b>: OpenSchool. It is the shelves and the hub; <b>OpenTeacher</b> is its guide and teaching engine. Its seed foundation is the <b>vault</b> — Dawn's canon, shelved and growing.</p>
 <p>The doctrine is <b>ship at the beginning</b>: the door opens with whatever canon exists; the pipeline keeps filling and updating it forever. No “launch when complete” — completeness is a process, not a gate.</p>
@@ -97,28 +261,100 @@ span[data-lang="zh"]{display:none}
 <div data-lang="en"><p><b>Everyone, everywhere, feeling the joy of gaining knowledge.</b> One school, open from the beginning, whose halls hold everything worth learning — and whose canon never stops growing. 由我行先，然之後推俾全世界 — walked first by its founder, then shipped to the whole world.</p></div><div data-lang="zh"><p><b>全世界每個人，都感受到知識嘅快樂。</b>一間學校，由一開始就開放，各學堂盛載一切值得學嘅嘢 — 典籍永不停長大。由我行先，然之後推俾全世界。</p></div></section>
 <section><h2><span data-lang="en">ROADMAP</span><span data-lang="zh">路線圖</span></h2>
 <div data-lang="en"><ol>
-<li><b>The hub</b> — OpenSchool front door live on openschool.dawnstudio.app, shipping at the beginning with the canon that exists.</li>
-<li><b>The seven halls as real apps</b> — the public Spaces convert into real Dawn applications (the content is already canonised; the build is a port, not a rewrite). All languages from day one.</li>
+<li><b>The hub</b> — OpenSchool front door live on openschool.dawnstudio.app, shipping at the beginning with the canon that exists. <b>Done — Hub v1 (2026-11-29): the halls directory and the shelf are live above.</b></li>
+<li><b>The seven halls as real apps</b> — the public Spaces convert into real Dawn applications (the content is already canonised; the build is a port, not a rewrite). All languages from day one. <b>Underway — OpenTeacher and OpenPaper are real apps; the rest are converting.</b></li>
 <li><b>OpenTeacher pilot</b> — the teaching engine on top of the canon.</li>
 <li><b>The social layer</b> — a distribution layer (IG / X / TikTok, RealUFO-modelled) feeding the apps.</li>
-</ol>
-<p style="margin-top:14px"><b>The halls:</b> <a href="https://openteacher.dawnstudio.app/" style="color:var(--accent)">OpenTeacher — live</a> · <a href="https://openlanguage.dawnstudio.app/" style="color:var(--accent)">OpenLanguage — live</a> · OpenPaper · OpenLaw · OpenHealth · OpenBible (in conversion)</p></div><div data-lang="zh"><ol>
-<li><b>大門</b> — OpenSchool 樞紐喺 openschool.dawnstudio.app 上線，一開始就用現有典籍出街。</li>
-<li><b>七大學堂轉真 app</b> — 公開 Spaces 轉成真 Dawn 應用（內容已經立典；係移植，唔係重寫）。第一日就多語言。</li>
+</ol></div><div data-lang="zh"><ol>
+<li><b>大門</b> — OpenSchool 樞紐喺 openschool.dawnstudio.app 上線，一開始就用現有典籍出街。<b>已完成 — 大門 v1（2026-11-29）：學堂目錄同書架已經喺上面上線。</b></li>
+<li><b>七大學堂轉真 app</b> — 公開 Spaces 轉成真 Dawn 應用（內容已經立典；係移植，唔係重寫）。第一日就多語言。<b>進行中 — OpenTeacher 同 OpenPaper 已係真 app；其餘轉緊。</b></li>
 <li><b>OpenTeacher 試點</b> — 典籍之上嘅教學引擎。</li>
 <li><b>社交層</b> — 分發層（IG / X / TikTok，RealUFO 模式）餵養各 app。</li>
-</ol>
-<p style="margin-top:14px"><b>學堂：</b><a href="https://openteacher.dawnstudio.app/" style="color:var(--accent)">OpenTeacher — 已上線</a> · <a href="https://openlanguage.dawnstudio.app/" style="color:var(--accent)">OpenLanguage — 已上線</a> · OpenPaper · OpenLaw · OpenHealth · OpenBible（轉換中）</p></div></section>
+</ol></div></section>
 </main>
 <footer class="site"><div class="wrap">
 <div class="footbrand"><img src="/favicon-32.png" alt=""> OpenSchool</div>
 <div class="small"><span data-lang="en">Founded 2026-11-21 · A Dawn Studio product · The hub of the Open* family</span><span data-lang="zh">2026-11-21 創立 · Dawn Studio 產品 · Open* 家族嘅樞紐</span></div>
-<div class="small"><a href="https://dawnstudio.app/">dawnstudio.app</a> · <a href="https://openschool.dawnstudio.app/">OpenSchool</a> · <a href="https://openteacher.dawnstudio.app/">OpenTeacher</a> · <a href="https://openmusic.dawnstudio.app/">OpenMusic</a></div>
+<div class="small"><a href="https://dawnstudio.app/">dawnstudio.app</a> · <a href="https://openschool.dawnstudio.app/">OpenSchool</a> · <a href="https://openteacher.dawnstudio.app/">OpenTeacher</a> · <a href="https://openpaper.dawnstudio.app/">OpenPaper</a> · <a href="https://openmusic.dawnstudio.app/">OpenMusic</a></div>
 <div class="small">© 2026 Dawn Studio · No trackers on this page.</div>
 </div></footer>
 <script>
-function setLang(l){document.documentElement.lang=(l==='zh'?'zh-Hant':'en');try{localStorage.setItem('lang',l)}catch(e){}document.querySelectorAll('.langbtn').forEach(b=>b.textContent=(l==='zh'?'EN':'繁中'));}
-(function(){var l='en';try{l=localStorage.getItem('lang')||((navigator.language||'').toLowerCase().indexOf('zh')===0?'zh':'en')}catch(e){}setLang(l);})();
+(function(){
+"use strict";
+function currentLang(){return document.documentElement.lang==='zh-Hant'?'zh':'en';}
+function setLang(l){
+  document.documentElement.lang=(l==='zh'?'zh-Hant':'en');
+  try{localStorage.setItem('os-lang',l);}catch(e){}
+  var b=document.getElementById('langbtn'); if(b) b.textContent=(l==='zh'?'EN':'繁中');
+  var q=document.getElementById('shelf-q'); if(q) q.setAttribute('placeholder', l==='zh'?q.getAttribute('data-zh-ph'):q.getAttribute('data-en-ph'));
+  renderGain();
+}
+document.getElementById('langbtn').addEventListener('click',function(){setLang(currentLang()==='zh'?'en':'zh');});
+
+/* Today's Gain — deterministic daily pick from the shelf (the DOM is the single source). */
+var gainItem=null;
+function pickGain(){
+  var items=document.querySelectorAll('.shelf-item');
+  if(!items.length) return;
+  var day=Math.floor(Date.now()/86400000);
+  gainItem=items[day%items.length];
+}
+function spanText(item,sel,lang){
+  var el=item.querySelector(sel+' [data-lang="'+lang+'"]')||item.querySelector(sel);
+  return el?el.textContent.trim():'';
+}
+function renderGain(){
+  if(!gainItem) return;
+  var lang=currentLang();
+  var title=gainItem.querySelector('h3');
+  var blurb=gainItem.querySelector('p');
+  var link=gainItem.querySelector('a');
+  var gt=document.getElementById('gain-title');
+  var gb=document.getElementById('gain-blurb');
+  var gc=document.getElementById('gain-cta');
+  if(title&&gt) gt.innerHTML=title.innerHTML;
+  if(blurb&&gb) gb.innerHTML=blurb.innerHTML;
+  if(link&&gc){ gc.setAttribute('href',link.getAttribute('href'));
+    gc.innerHTML='<span data-lang="en">Go to today\'s gain →</span><span data-lang="zh">去今日收穫 →</span>';
+    if(lang==='zh'){gc.querySelector('[data-lang="en"]').style.display='none';}
+    else{gc.querySelector('[data-lang="zh"]').style.display='none';}
+  }
+}
+
+/* Shelf search + hall filter — IME-safe: never act mid-composition. */
+var activeFilter='all';
+function applyFilter(){
+  var q=(document.getElementById('shelf-q').value||'').trim().toLowerCase();
+  var items=document.querySelectorAll('.shelf-item');
+  var shown=0;
+  items.forEach(function(it){
+    var hallOk=(activeFilter==='all'||it.getAttribute('data-hall')===activeFilter);
+    var textOk=(!q||(it.getAttribute('data-search')+' '+it.textContent.toLowerCase()).indexOf(q)!==-1);
+    var show=hallOk&&textOk;
+    it.hidden=!show; if(show) shown++;
+  });
+  document.querySelectorAll('.shown-count').forEach(function(el){el.textContent=String(shown);});
+  document.getElementById('shelf-empty').hidden=(shown!==0);
+}
+var qEl=document.getElementById('shelf-q');
+qEl.addEventListener('input',function(e){ if(e.isComposing) return; applyFilter(); });
+qEl.addEventListener('compositionend',applyFilter);
+document.querySelectorAll('.fbtn').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.fbtn').forEach(function(b){b.setAttribute('aria-pressed','false');});
+    btn.setAttribute('aria-pressed','true');
+    activeFilter=btn.getAttribute('data-filter');
+    applyFilter();
+  });
+});
+
+/* Init language (saved choice, else browser), then the daily pick. */
+var l='en';
+try{ l=localStorage.getItem('os-lang')||(((navigator.language||'').toLowerCase().indexOf('zh')===0)?'zh':'en'); }catch(e){}
+pickGain();
+setLang(l);
+applyFilter();
+})();
 </script>
 </body>
 </html>
