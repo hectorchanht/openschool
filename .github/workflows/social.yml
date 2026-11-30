@@ -1,0 +1,38 @@
+name: social
+# Tests on every push/PR. Daily (and on push to main) the day's drafts + media are built
+# from the shelf and uploaded as a workflow artifact for review. This workflow never posts:
+# publishing needs Hector's approval per draft (PUBLISH RULE) and wired channel adapters.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '15 6 * * *'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test test/
+  drafts:
+    needs: test
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-cjk
+      - run: node social/build.mjs --days 1 --render
+      - run: node social/publish.mjs social/out/queue/*.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: openschool-social-drafts-${{ github.run_id }}
+          path: social/out/
+          retention-days: 14
