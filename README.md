@@ -12,4 +12,4 @@ Hub v1 (2026-11-29) — a Dawn Studio product. Single static page, no trackers. 
 
 ## Social layer
 
-`social/` turns the shelf into the daily post for Instagram, X and TikTok (text + a watermarked vertical short), modelled on realufo.org's fan-out. Every draft carries its source link and the report path and is held until approved; nothing posts on its own. See [`social/README.md`](social/README.md). Tests: `node --test test/`.
+`social/` turns the shelf into the daily post for Instagram, X and TikTok (text + a watermarked vertical short), modelled on realufo.org's fan-out. Every draft carries its source link and the report path and is held until approved; nothing posts on its own. See [`social/README.md`](social/README.md). Tests: `node --test test/*.test.mjs`.

@@ -12,7 +12,7 @@ OpenSchool ships with its path to people: Instagram, X and TikTok, text posts an
 | Render the media | add `--render` (needs `ffmpeg`) | `social/out/media/`: X card 1200×675, IG still 1080×1350, vertical short 1080×1920 (8 s), watermark `openschool.dawnstudio.app · <hall>` bottom-centre |
 | Publish gate | `node social/publish.mjs social/out/queue/<date>.json` | `HOLD <id>: <reason>` or `SENT <id>` |
 | Stamp report links | `node social/stamp.mjs` | every shelf card gets its prefilled "Something wrong? Report it" link |
-| Tests | `node --test test/` | failing-if-broken checks on every seam below |
+| Tests | `node --test test/*.test.mjs` | failing-if-broken checks on every seam below |
 
 The `social` GitHub Actions workflow runs the tests on every push, and daily at 06:15 UTC (and on each push to `main`) it builds and renders that day's drafts and uploads them as a workflow artifact for review. It never posts.
 

@@ -1,4 +1,4 @@
-// Failing-if-broken tests on the social layer's seams. Run: node --test test/
+// Failing-if-broken tests on the social layer's seams. Run: node --test test/*.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
