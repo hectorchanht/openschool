@@ -35,7 +35,7 @@ body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSy
 .headlinks{display:flex;align-items:center;gap:10px;flex:none}
 .headlinks a{color:var(--muted);text-decoration:none;font-size:14px}
 .headlinks a:hover{color:var(--text)}
-.langbtn{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer;max-width:100%}
+.btn{background:var(--surface2);color:var(--text);border:1px solid var(--border);border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer;max-width:100%}
 .hero{padding:64px 0 40px;text-align:left}
 .kicker{color:var(--accent);font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px;margin-bottom:16px}
 h1{font-size:clamp(30px,6vw,52px);line-height:1.15;font-weight:800;overflow-wrap:break-word}
@@ -71,8 +71,8 @@ blockquote{border-left:3px solid var(--accent);padding:4px 0 4px 16px;margin:14p
 .searchrow input{background:var(--surface);border:1px solid var(--border);border-radius:12px;color:var(--text);font-size:16px;padding:12px 14px;width:100%;min-width:0}
 .searchrow input:focus{outline:2px solid var(--accent);outline-offset:1px}
 .filters{display:flex;gap:8px;flex-wrap:wrap}
-.fbtn{background:var(--surface2);color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer;max-width:100%}
-.fbtn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
+.btn.filter{color:var(--muted)}
+.btn[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:700}
 .countline{font-size:14px;color:var(--muted)}
 [hidden]{display:none!important}
 .footbrand{display:flex;align-items:center;gap:8px;color:var(--text);font-weight:600}
@@ -122,7 +122,7 @@ footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bo
 <header class="dawn-header" data-dawn-chrome="header" style="--dawn-accent:#f5c86b;--dawn-max:840px">
   <div class="dawn-header__inner">
     <a class="dawn-header__brand" href="/" aria-label="OpenSchool home"><img src="/favicon-32.png" alt="" width="40" height="40"><span>OpenSchool</span></a>
-    <div class="dawn-header__actions"><button class="langbtn" id="langbtn" type="button">繁中</button></div>
+    <div class="dawn-header__actions"><button class="btn" id="langbtn" type="button">繁中</button></div>
   </div>
 </header>
 <!--/dawn-chrome:header-->
@@ -194,15 +194,15 @@ footer.dawn-footer[data-dawn-chrome]{margin-top:48px;padding-top:26px;padding-bo
 <label for="shelf-q"><span data-lang="en">Search the shelf</span><span data-lang="zh">搜尋書架</span></label>
 <input id="shelf-q" type="search" autocomplete="off" placeholder="Try “law”, “papers”, “classics”…" data-en-ph="Try “law”, “papers”, “classics”…" data-zh-ph="試下打「法律」、「論文」、「經典」…">
 <div class="filters" role="group" aria-label="Filter by hall">
-<button class="fbtn" type="button" data-filter="all" aria-pressed="true"><span data-lang="en">All</span><span data-lang="zh">全部</span></button>
-<button class="fbtn" type="button" data-filter="openteacher" aria-pressed="false">OpenTeacher</button>
-<button class="fbtn" type="button" data-filter="openpaper" aria-pressed="false">OpenPaper</button>
-<button class="fbtn" type="button" data-filter="opentriad" aria-pressed="false">OpenTriad</button>
-<button class="fbtn" type="button" data-filter="openlaw" aria-pressed="false">OpenLaw</button>
-<button class="fbtn" type="button" data-filter="openhealth" aria-pressed="false">OpenHealth</button>
-<button class="fbtn" type="button" data-filter="openbible" aria-pressed="false">OpenBible</button>
-<button class="fbtn" type="button" data-filter="openinsurance" aria-pressed="false">OpenInsurance</button>
-<button class="fbtn" type="button" data-filter="canon" aria-pressed="false"><span data-lang="en">Canon doors</span><span data-lang="zh">典籍之門</span></button>
+<button class="btn filter" type="button" data-filter="all" aria-pressed="true"><span data-lang="en">All</span><span data-lang="zh">全部</span></button>
+<button class="btn filter" type="button" data-filter="openteacher" aria-pressed="false">OpenTeacher</button>
+<button class="btn filter" type="button" data-filter="openpaper" aria-pressed="false">OpenPaper</button>
+<button class="btn filter" type="button" data-filter="opentriad" aria-pressed="false">OpenTriad</button>
+<button class="btn filter" type="button" data-filter="openlaw" aria-pressed="false">OpenLaw</button>
+<button class="btn filter" type="button" data-filter="openhealth" aria-pressed="false">OpenHealth</button>
+<button class="btn filter" type="button" data-filter="openbible" aria-pressed="false">OpenBible</button>
+<button class="btn filter" type="button" data-filter="openinsurance" aria-pressed="false">OpenInsurance</button>
+<button class="btn filter" type="button" data-filter="canon" aria-pressed="false"><span data-lang="en">Canon doors</span><span data-lang="zh">典籍之門</span></button>
 </div>
 <p class="countline"><span data-lang="en"><span class="shown-count">11</span> on the shelf</span><span data-lang="zh">書架上有 <span class="shown-count">11</span> 格</span></p>
 </div>
@@ -388,9 +388,9 @@ function applyFilter(){
 var qEl=document.getElementById('shelf-q');
 qEl.addEventListener('input',function(e){ if(e.isComposing) return; applyFilter(); });
 qEl.addEventListener('compositionend',applyFilter);
-document.querySelectorAll('.fbtn').forEach(function(btn){
+document.querySelectorAll('.btn.filter').forEach(function(btn){
   btn.addEventListener('click',function(){
-    document.querySelectorAll('.fbtn').forEach(function(b){b.setAttribute('aria-pressed','false');});
+    document.querySelectorAll('.btn.filter').forEach(function(b){b.setAttribute('aria-pressed','false');});
     btn.setAttribute('aria-pressed','true');
     activeFilter=btn.getAttribute('data-filter');
     applyFilter();

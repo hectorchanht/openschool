@@ -8,7 +8,7 @@
   "accent": "#f5c86b",
   "maxWidth": "840px",
   "header": {
-    "actions": "<button class=\"langbtn\" id=\"langbtn\" type=\"button\">繁中</button>"
+    "actions": "<button class=\"btn\" id=\"langbtn\" type=\"button\">繁中</button>"
   },
   "footer": {
     "links": [
