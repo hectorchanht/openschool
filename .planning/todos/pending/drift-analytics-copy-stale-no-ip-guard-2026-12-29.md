@@ -9,3 +9,6 @@ Severity: high. Source: `.planning/audits/drift-2026-12-29.md` D1, checked at `1
 
 ## Do
 Reuse `browser/dawn-analytics.js` from the `dawn-analytics` repo unchanged, keep the site's own `DA.init` block, and add `check-inline.mjs` to CI so the copy cannot fall behind again. `test/page.test.mjs` must stay green.
+
+## Added by the coverage pass, 2026-12-29
+The same old copy never sends `session_end`: `endSession()` disables the module before `flush()`. Both faults are pinned as `todo` tests in `test/page.test.mjs`; both pass with the canonical 1.5.0 module. Drop the flags with the fix.

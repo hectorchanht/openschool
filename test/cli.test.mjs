@@ -8,6 +8,7 @@ import { chmodSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, re
 import { tmpdir } from 'node:os';
 import { delimiter, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { inflateSync } from 'node:zlib';
 import { canPublish, draftsFor, parseShelf, pickForDay, REPORT_PATH, TOKEN_ENV } from '../social/lib.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -70,6 +71,28 @@ test('publish: holds every fresh draft, and even approved ones while no channel 
   }
 });
 
+test('publish: with a channel wired, only the approved draft is sent, once; a failed send is never reported as sent', () => {
+  const [ok, held] = draftsFor(items, DATE).filter((d) => d.platform === 'x');
+  const file = queue('wired.json', [approve(ok), held]);
+  const log = join(tmp, 'sent.log'), pre = join(tmp, 'adapter.mjs');
+  const run = (send) => {
+    writeFileSync(log, '');
+    // A stand-in channel, put into the shipped (empty) adapter table before publish.mjs starts.
+    writeFileSync(pre, `import { appendFileSync } from 'node:fs';
+      import { ADAPTERS } from ${JSON.stringify(new URL('social/lib.mjs', new URL('../', import.meta.url)).href)};
+      ADAPTERS.x = async (d) => { ${send} };`);
+    return node(['--import', new URL(`file://${pre}`).href, join(root, 'social/publish.mjs'), file], { [TOKEN_ENV.x]: 'fake' });
+  };
+  const good = run(`appendFileSync(${JSON.stringify(log)}, d.id + '|' + d.text)`);
+  assert.equal(good.status, 0, good.stderr);
+  assert.equal(readFileSync(log, 'utf8'), `${ok.id}|${ok.text}`, 'the approved text goes out verbatim');
+  assert.deepEqual(good.stdout.trim().split('\n'), [`SENT  ${ok.id}`, `HOLD  ${held.id}: not-approved`, '1 published, 1 held']);
+  const bad = run("throw new Error('channel down')");
+  assert.notEqual(bad.status, 0);
+  assert.match(bad.stderr, /channel down/);
+  assert.doesNotMatch(bad.stdout, /SENT|published/);
+});
+
 test('publish: no queue file is a usage error', () => {
   const r = node([join(root, 'social/publish.mjs')]);
   assert.equal(r.status, 2);
@@ -121,6 +144,22 @@ test('stamp: restores missing and stale report links, then leaves the page alone
   assert.equal(readFileSync(page, 'utf8'), html);
   assert.match(run().stdout, /already stamped/);
   assert.equal(readFileSync(page, 'utf8'), html);
+});
+
+test('build-icons: the command writes exactly the committed icon pixels', () => {
+  const repo = join(tmp, 'icons');
+  mkdirSync(join(repo, 'scripts'), { recursive: true });
+  cpSync(join(root, 'scripts/build-icons.mjs'), join(repo, 'scripts/build-icons.mjs'));
+  const r = node([join(repo, 'scripts/build-icons.mjs')]);
+  assert.equal(r.status, 0, r.stderr);
+  const made = readdirSync(repo).filter((f) => f.endsWith('.png'));
+  assert.deepEqual(made.sort(), ['apple-touch-icon.png', 'icon-192.png', 'icon-512-maskable.png', 'icon-512.png']);
+  // Compare unpacked pixels: zlib versions may pack the same pixels differently.
+  const pixels = (f) => { const b = readFileSync(f); return [b.subarray(0, 33), inflateSync(b.subarray(41, 41 + b.readUInt32BE(33)))]; };
+  for (const f of made) {
+    const [a, b] = [pixels(join(repo, f)), pixels(join(root, f))];
+    assert.ok(a[0].equals(b[0]) && a[1].equals(b[1]), `${f} differs from the committed file`);
+  }
 });
 
 test('dawn-chrome check: fails on a fetch error, a drift, or a component that did not say OK', () => {

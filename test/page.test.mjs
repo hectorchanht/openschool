@@ -20,14 +20,16 @@ after(() => rmSync(tmp, { recursive: true, force: true, maxRetries: 5 }));
 
 let n = 0;
 // Runs `probe` in the loaded page and returns its value. `before` runs ahead of the page's scripts.
-function inPage(probe, { date = '2026-11-30', before = '' } = {}) {
+// `width` loads the page in a frame that wide: headless Chrome's own window cannot go down to a phone's 320 px.
+function inPage(probe, { date = '2026-11-30', before = '', width = 0 } = {}) {
   assert.ok(chrome, 'no Chrome found (set CHECK_SITE_CHROME)');
   const file = join(tmp, `${++n}.html`);
   const setup = `<script>Date.now=function(){return ${Date.parse(`${date}T12:00:00Z`)}};window.beacons=0;
     Object.defineProperty(navigator,'sendBeacon',{value:function(){window.beacons++;return true}});${before}</script>`;
   const report = `<script>(function(){var r;try{r={value:(${probe})()}}catch(e){r={error:String(e&&e.stack||e)}}
-    document.documentElement.setAttribute('data-probe',encodeURIComponent(JSON.stringify(r)))})()</script>`;
-  writeFileSync(file, html.replace('<head>', () => '<head>' + setup).replace('</body>', () => report + '</body>'));
+    (${width ? 'parent.' : ''}document).documentElement.setAttribute('data-probe',encodeURIComponent(JSON.stringify(r)))})()</script>`;
+  const page = html.replace('<head>', () => '<head>' + setup).replace('</body>', () => report + '</body>');
+  writeFileSync(file, width ? `<!DOCTYPE html><iframe style="border:0;width:${width}px;height:640px" srcdoc="${page.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}"></iframe>` : page);
   const r = spawnSync(chrome, ['--headless', '--disable-gpu', '--no-sandbox', '--no-first-run', '--lang=en-US',
     '--host-resolver-rules=MAP * ~NOTFOUND', `--user-data-dir=${join(tmp, `profile-${n}`)}`,
     '--virtual-time-budget=1000', '--dump-dom', pathToFileURL(file).href], { encoding: 'utf8', timeout: 60000, maxBuffer: 1 << 26 });
@@ -99,4 +101,58 @@ test('analytics: opting out mid-visit deletes the id and stops tracking', opts, 
     DA.setOptOut(true);var sent=beacons;DA.track('extra');DA.flush();window.dispatchEvent(new Event('pagehide'));
     return {before:before,id:id,later:beacons-sent,queued:DA._state.queue.length,idAfter:localStorage.getItem('dawn-anon-id')}}`);
   assert.deepEqual(got, { before: ['session_start', 'pageview'], id: true, later: 0, queued: 0, idAfter: null });
+});
+
+test('language: a first visit follows the browser, and blocked storage does not break the page', opts, () => {
+  const state = `function(){var before=document.documentElement.lang;document.getElementById('langbtn').click();
+    return {first:before,flipped:document.documentElement.lang,cta:document.getElementById('gain-cta').getAttribute('href'),shown:document.querySelector('.shown-count').textContent}}`;
+  const browser = (l) => `Object.defineProperty(navigator,'language',{value:'${l}'});`;
+  const rest = { cta: pickForDay(items, '2026-11-30').href.replace(/&amp;/g, '&'), shown: String(items.length) };
+  assert.deepEqual(inPage(state, { before: browser('zh-HK') }), { first: 'zh-Hant', flipped: 'en', ...rest });
+  assert.deepEqual(inPage(state, { before: browser('fr-FR') }), { first: 'en', flipped: 'zh-Hant', ...rest });
+  const blocked = "Object.defineProperty(window,'localStorage',{get:function(){throw new Error('blocked')}});";
+  assert.deepEqual(inPage(state, { before: blocked }), { first: 'en', flipped: 'zh-Hant', ...rest });
+});
+
+test('phone: at 320 px nothing sticks out sideways, in either language', opts, () => {
+  const got = inPage(`function(){var see=function(){return {lang:document.documentElement.lang,view:innerWidth,
+      wide:[].filter.call(document.body.querySelectorAll('*'),function(e){var r=e.getBoundingClientRect();return r.width&&r.right>innerWidth+0.5}).map(function(e){return e.tagName+'.'+e.className}),
+      page:document.documentElement.scrollWidth}};
+    var a=see();document.getElementById('langbtn').click();return [a,see()]}`, { width: 320, before: "localStorage.setItem('os-lang','en');" });
+  assert.deepEqual(got, ['en', 'zh-Hant'].map((lang) => ({ lang, view: 320, wide: [], page: 320 })));
+});
+
+// What an ordinary visitor's browser would send, read from the request bodies.
+const visit = (end) => inPage(`function(){
+    document.addEventListener('click',function(e){e.preventDefault()});
+    document.querySelector('.shelf-item a').click();document.getElementById('langbtn').click();
+    ${end}
+    return bodies.map(function(b){return JSON.parse(b)})}`,
+{ before: "window.bodies=[];window.Blob=function(p){bodies.push(p.join(''))};" }).flatMap((b) => b.batch);
+const HIDE = "Object.defineProperty(document,'visibilityState',{value:'hidden'});document.dispatchEvent(new Event('visibilitychange'));";
+const LEAVE = "window.dispatchEvent(new Event('pagehide'));window.dispatchEvent(new Event('pagehide'));";
+
+test('analytics: hiding the page sends start, pageview and the outbound host, under this product\'s name', opts, () => {
+  const events = visit(HIDE);
+  assert.deepEqual(events.map((e) => e.event), ['session_start', 'pageview', 'outbound']);
+  for (const e of events) {
+    assert.equal(e.properties.game, 'openschool');
+    assert.equal(e.properties.product_type, 'site');
+  }
+  assert.equal(new Set(events.map((e) => e.distinct_id)).size, 1);
+  assert.equal(events[2].properties.dest, new URL(items[0].href).host, 'the host only, never the full address');
+});
+
+// Known bugs, reported and not fixed here. Drop `todo` with the fix.
+test('analytics: leaving the page sends one session_end', { ...opts, todo: 'endSession() clears state.enabled before flush(), and flush() then returns without sending' }, () => {
+  assert.equal(visit(HIDE + LEAVE).filter((e) => e.event === 'session_end').length, 1);
+});
+
+test('analytics: every event tells PostHog to drop the visitor\'s IP', { ...opts, todo: 'drift D1: the inlined Dawn Analytics is 1.1.0; the IP guard came in 1.2.0' }, () => {
+  const events = visit(HIDE);
+  assert.ok(events.length);
+  for (const e of events) {
+    assert.equal(e.properties.$ip, '0.0.0.0', e.event);
+    assert.equal(e.properties.$geoip_disable, true, e.event);
+  }
 });
