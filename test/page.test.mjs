@@ -31,6 +31,7 @@ function inPage(probe, { date = '2026-11-30', before = '', width = 0 } = {}) {
   const page = html.replace('<head>', () => '<head>' + setup).replace('</body>', () => report + '</body>');
   writeFileSync(file, width ? `<!DOCTYPE html><iframe style="border:0;width:${width}px;height:640px" srcdoc="${page.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}"></iframe>` : page);
   const r = spawnSync(chrome, ['--headless', '--disable-gpu', '--no-sandbox', '--no-first-run', '--lang=en-US',
+    '--hide-scrollbars', // as on a phone; Linux Chrome's own bar takes 15 px of the width
     '--host-resolver-rules=MAP * ~NOTFOUND', `--user-data-dir=${join(tmp, `profile-${n}`)}`,
     '--virtual-time-budget=1000', '--dump-dom', pathToFileURL(file).href], { encoding: 'utf8', timeout: 60000, maxBuffer: 1 << 26 });
   const m = /data-probe="([^"]*)"/.exec(r.stdout || '');
