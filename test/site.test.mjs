@@ -101,6 +101,7 @@ test('CI: the daily monitors stay scheduled, and the drafts workflow holds no ch
   assert.doesNotMatch(social, /secrets\.|OPENSCHOOL_\w+_TOKEN/);
   assert.match(social, /permissions:\s*\n\s*contents: read\s*\n/);
   assert.doesNotMatch(social, /:\s*write\b/);
-  assert.match(social, /node --test test\/\*\.test\.mjs/);
+  assert.match(social, /- run: npm test$/m);
+  assert.equal(JSON.parse(read('package.json')).scripts.test, "node --test 'test/*.test.mjs'");
   assert.match(social, /needs: test/);
 });
