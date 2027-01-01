@@ -7,7 +7,7 @@ import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'no
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { parseShelf, pickForDay } from '../social/lib.mjs';
+import { parseShelf, pickForDay, reportIssueUrl } from '../social/lib.mjs';
 
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const items = parseShelf(html);
@@ -88,6 +88,22 @@ test('shelf: each filter button shows its hall, search narrows it, and no match 
   check(got.cleared, all, 'all');
   check(got.midIme, all, 'all'); // composing: the shelf must not move yet
   assert.ok(got.afterIme.halls.includes('openlaw') && got.afterIme.halls.length < all.length);
+});
+
+test('OpenMetaphysics: found by eye, by its filter and by search in both languages, and the card leads to it', opts, () => {
+  const got = inPage(`function(){var q=document.getElementById('shelf-q'),card=document.querySelector('.shelf-item[data-hall="openmetaphysics"]');
+    if(!card) return 'no card';
+    var find=function(v){q.value=v;q.dispatchEvent(new InputEvent('input'));return !card.hidden&&card.getBoundingClientRect().height>0};
+    var out={eye:find(''),found:{}};
+    ['metaphysics','philosophy','What is real','形上學','哲學','咩係真'].forEach(function(w){out.found[w]=find(w)});
+    out.other=find('insurance');find('');
+    document.querySelector('.btn.filter[data-filter="openmetaphysics"]').click();
+    out.filtered=[].filter.call(document.querySelectorAll('.shelf-item'),function(i){return !i.hidden}).length;
+    out.href=card.querySelector('a').getAttribute('href');out.report=card.querySelector('a.report').href;return out}`);
+  const { report, ...rest } = got;
+  assert.deepEqual(rest, { eye: true, other: false, filtered: 1, href: 'https://openmetaphysics.dawnstudio.app/',
+    found: { metaphysics: true, philosophy: true, 'What is real': true, 形上學: true, 哲學: true, 咩係真: true } });
+  assert.equal(decodeURIComponent(report), decodeURIComponent(reportIssueUrl(items.find((i) => i.hall === 'openmetaphysics'))));
 });
 
 test('analytics: an opted-out or Do Not Track visitor gets no id, no events and no requests', opts, () => {
