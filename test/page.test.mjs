@@ -20,15 +20,16 @@ after(() => rmSync(tmp, { recursive: true, force: true, maxRetries: 5 }));
 
 let n = 0;
 // Runs `probe` in the loaded page and returns its value. `before` runs ahead of the page's scripts.
+// `scripts: false` takes the page's own scripts out, as for a visitor whose browser runs none.
 // `width` loads the page in a frame that wide: headless Chrome's own window cannot go down to a phone's 320 px.
-function inPage(probe, { date = '2026-11-30', before = '', width = 0 } = {}) {
+function inPage(probe, { date = '2026-11-30', before = '', width = 0, scripts = true } = {}) {
   assert.ok(chrome, 'no Chrome found (set CHECK_SITE_CHROME)');
   const file = join(tmp, `${++n}.html`);
   const setup = `<script>Date.now=function(){return ${Date.parse(`${date}T12:00:00Z`)}};window.beacons=0;
     Object.defineProperty(navigator,'sendBeacon',{value:function(){window.beacons++;return true}});${before}</script>`;
   const report = `<script>(function(){var r;try{r={value:(${probe})()}}catch(e){r={error:String(e&&e.stack||e)}}
     (${width ? 'parent.' : ''}document).documentElement.setAttribute('data-probe',encodeURIComponent(JSON.stringify(r)))})()</script>`;
-  const page = html.replace('<head>', () => '<head>' + setup).replace('</body>', () => report + '</body>');
+  const page = (scripts ? html : html.replace(/<script\b[\s\S]*?<\/script>/g, '')).replace('<head>', () => '<head>' + setup).replace('</body>', () => report + '</body>');
   writeFileSync(file, width ? `<!DOCTYPE html><iframe style="border:0;width:${width}px;height:640px" srcdoc="${page.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}"></iframe>` : page);
   const r = spawnSync(chrome, ['--headless', '--disable-gpu', '--no-sandbox', '--no-first-run', '--lang=en-US',
     '--hide-scrollbars', // as on a phone; Linux Chrome's own bar takes 15 px of the width
@@ -131,6 +132,33 @@ test('language: a first visit follows the browser, and blocked storage does not 
   assert.deepEqual(inPage(state, { before: blocked }), { first: 'en', flipped: 'zh-Hant', ...rest });
 });
 
+test('theme: dark by default, the button flips and saves it, and a saved theme wins on load', opts, () => {
+  const state = `var s=function(){var r=document.documentElement,see=function(c){return getComputedStyle(document.querySelector('.btn-theme '+c)).display!=='none'};
+    return {theme:r.dataset.theme,scheme:getComputedStyle(r).colorScheme,bar:document.querySelector('meta[name="theme-color"]').content,
+      bg:getComputedStyle(document.body).backgroundColor,sun:see('.sun'),moon:see('.moon')}};
+    var saved=function(){return localStorage.getItem('dawn-theme')};`;
+  const dark = { theme: 'dark', scheme: 'dark', bar: '#0a0a0b', bg: 'rgb(10, 10, 11)', sun: true, moon: false };
+  const light = { theme: 'light', scheme: 'light', bar: '#f6f1e6', bg: 'rgb(246, 241, 230)', sun: false, moon: true };
+  // The click lands on the icon inside the button, as a finger does.
+  const click = "document.querySelector('.btn-theme svg').dispatchEvent(new MouseEvent('click',{bubbles:true}));";
+  assert.deepEqual(inPage(`function(){${state}var a=s();${click}var b=s(),kept=saved();${click}return [a,b,kept,s(),saved()]}`),
+    [dark, light, 'light', dark, 'dark']);
+  assert.deepEqual(inPage(`function(){${state}return s()}`, { before: "localStorage.setItem('dawn-theme','light');" }), light);
+  assert.deepEqual(inPage(`function(){${state}return s()}`, { before: "localStorage.setItem('dawn-theme','no-such-theme');" }), dark);
+  const blocked = "Object.defineProperty(window,'localStorage',{get:function(){throw new Error('blocked')}});";
+  const got = inPage(`function(){${state}var a=s();${click}return [a.bg,s()]}`, { before: blocked });
+  assert.deepEqual(got, [dark.bg, light], 'blocked storage must not break the button');
+});
+
+test('no scripts: the page still reads in English, shows the whole shelf, and the main button leads to it', opts, () => {
+  const got = inPage(`function(){var vis=function(e){return e.getBoundingClientRect().height>0};
+    var q=function(s){return [].slice.call(document.querySelectorAll(s))};
+    return {scripts:!!window.DA,cards:q('.shelf-item').filter(vis).length,count:document.querySelector('.countline [data-lang="en"] .shown-count').textContent,
+      empty:vis(document.getElementById('shelf-empty')),en:q('main [data-lang="en"]').filter(function(e){return !vis(e)&&!e.closest('[hidden]')}).length,
+      zh:q('main [data-lang="zh"]').filter(vis).length,cta:document.getElementById('gain-cta').getAttribute('href')}}`, { scripts: false });
+  assert.deepEqual(got, { scripts: false, cards: items.length, count: String(items.length), empty: false, en: 0, zh: 0, cta: '#shelf' });
+});
+
 test('phone: at 320 px nothing sticks out sideways, in either language', opts, () => {
   const got = inPage(`function(){var see=function(){return {lang:document.documentElement.lang,view:innerWidth,
       wide:[].filter.call(document.body.querySelectorAll('*'),function(e){var r=e.getBoundingClientRect();return r.width&&r.right>innerWidth+0.5}).map(function(e){return e.tagName+'.'+e.className}),
@@ -158,6 +186,21 @@ test('analytics: hiding the page sends start, pageview and the outbound host, un
   }
   assert.equal(new Set(events.map((e) => e.distinct_id)).size, 1);
   assert.equal(events[2].properties.dest, new URL(items[0].href).host, 'the host only, never the full address');
+});
+
+test('analytics: a returning visitor keeps one id and is counted as returning, with the days since', opts, () => {
+  const before = `localStorage.setItem('dawn-anon-id','known-id');localStorage.setItem('dawn-last-visit',String(Date.now()-3.5*86400000));`;
+  const got = inPage(`function(){var q=DA._state.queue;return {events:q.map(function(e){return e.event}),returning:q.every(function(e){return e.properties.is_returning===true}),
+    days:q[1].properties.days_since_last,id:DA._state.anonId,stored:localStorage.getItem('dawn-anon-id'),last:Number(localStorage.getItem('dawn-last-visit'))-Date.now()}}`, { before });
+  assert.deepEqual(got, { events: ['session_start', 'return_visit', 'pageview'], returning: true, days: 3, id: 'known-id', stored: 'known-id', last: 0 });
+});
+
+test('analytics: without sendBeacon the same events go out once by fetch, and a failing one breaks nothing', opts, () => {
+  const before = `window.sent=[];window.Blob=function(){throw new Error('no beacon')};
+    window.fetch=function(u,o){sent.push({u:u,keep:o.keepalive,events:JSON.parse(o.body).batch.map(function(e){return e.event})});return Promise.reject(new Error('offline'))};`;
+  const got = inPage(`function(){DA.flush();DA.flush();for(var i=0;i<10;i++)DA.track('t'+i);return {sent:sent,left:DA._state.queue.length}}`, { before });
+  assert.deepEqual(got, { left: 0, sent: [['session_start', 'pageview'], Array.from({ length: 10 }, (_, i) => `t${i}`)]
+    .map((events) => ({ u: 'https://us.i.posthog.com/batch/', keep: true, events })) });
 });
 
 // Known bugs, reported and not fixed here. Drop `todo` with the fix.

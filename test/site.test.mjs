@@ -66,6 +66,50 @@ test('links: in-page links have a target, ids are unique, and a new tab never ge
   assert.ok(ids.includes('report'), 'every post links to #report');
 });
 
+test('offline: the first visit saves every file the home page needs, and only files the site serves', () => {
+  // Run sw.js as a browser would, with the shared worker it imports replaced by a recorder.
+  const self = {}, imported = [];
+  new Function('self', 'importScripts', read('sw.js'))(self, (u) => imported.push([u, [...self.DAWN_OFFLINE]]));
+  const saved = self.DAWN_OFFLINE;
+  assert.deepEqual(imported, [['https://dawnstudio.app/lib/dawn-offline/v1/dawn-offline-sw.js', saved]], 'the list must be set before the shared worker reads it');
+  assert.ok(saved.includes('/'), 'the home page itself');
+  const needs = [...html.matchAll(/<(?:script|img)\b[^>]*?\ssrc="([^"]+)"|<link\b(?=[^>]*rel="(?:icon|apple-touch-icon|manifest|stylesheet)")[^>]*?\shref="([^"]+)"/g)].map((m) => m[1] || m[2]);
+  assert.ok(needs.length >= 5, 'the scan found too little');
+  for (const f of [...needs, ...JSON.parse(read('site.webmanifest')).icons.map((i) => i.src)]) assert.ok(saved.includes(f), `${f} is missing offline`);
+  for (const f of saved.filter((x) => x.startsWith('/'))) assert.ok(published.includes(f), `${f} answers 404, so it cannot be saved`);
+  assert.ok(published.includes('/sw.js'), 'the worker itself must be served');
+  assert.match(html, /<script src="https:\/\/dawnstudio\.app\/lib\/dawn-offline\/v1\/dawn-offline\.js"/, 'nothing registers the worker');
+});
+
+test('language between Dawn apps: the shared script runs before the page script and is wired to its key and button', () => {
+  const tag = head.match(/<script src="https:\/\/dawnstudio\.app\/lib\/dawn-lang\/v1\/dawn-lang\.js"([^>]*)>/)?.[1];
+  assert.ok(tag, 'dawn-lang.js must load in <head>');
+  assert.doesNotMatch(tag, /\b(?:defer|async)\b|type="module"/, 'it must fill the saved language before the page reads it');
+  const attr = (n) => tag.match(new RegExp(`data-${n}="([^"]*)"`))?.[1];
+  const own = [...html.matchAll(/localStorage\.(?:get|set)Item\('([a-z-]+)'/g)].map((m) => m[1]);
+  assert.deepEqual([...new Set(own)], [attr('key')], 'the key the page reads and writes');
+  assert.deepEqual(attr('langs').split(',').sort(), [...new Set([...body.matchAll(/data-lang="(\w+)"/g)].map((m) => m[1]))].sort());
+  assert.match(body, new RegExp(`<button\\b[^>]*id="${attr('click').slice(1)}"`), 'the button it presses');
+});
+
+test('contrast: text reads at 4.5:1 or better on every surface, in both themes', () => {
+  const vars = (sel) => Object.fromEntries(html.split('\n').filter((l) => l.startsWith(sel + '{--'))
+    .flatMap((l) => [...l.matchAll(/--([\w-]+):([^;}]+)/g)].map((m) => [m[1], m[2]])));
+  const dark = vars(':root'), light = { ...dark, ...vars('[data-theme="light"]') };
+  assert.notEqual(dark.bg, light.bg, 'the theme scan found too little');
+  const lum = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255)
+    .map((c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4)).reduce((a, c, i) => a + c * [0.2126, 0.7152, 0.0722][i], 0);
+  for (const [name, t] of Object.entries({ dark, light })) {
+    const get = (k) => { const v = t[k]?.match(/^var\(--([\w-]+)\)$/); return v ? get(v[1]) : t[k]; };
+    const pairs = [['accent-ink', 'accent'], ...['text', 'muted', 'accent-text'].flatMap((fg) => ['bg', 'surface', 'surface2'].map((bg) => [fg, bg]))];
+    for (const [fg, bg] of pairs) {
+      for (const k of [fg, bg]) assert.match(get(k) || '', /^#[0-9a-f]{6}$/i, `${name} --${k}`);
+      const [hi, lo] = [lum(get(fg)), lum(get(bg))].sort((a, b) => b - a), ratio = (hi + 0.05) / (lo + 0.05);
+      assert.ok(ratio >= 4.5, `${name}: --${fg} on --${bg} is ${ratio.toFixed(2)}:1`);
+    }
+  }
+});
+
 const lone = () => {
   // Siblings come in pairs: each English element is followed directly by its Chinese one.
   const seq = [...body.matchAll(/<(?:span|div) data-lang="(en|zh)"/g)].map((m) => ({ lang: m[1], near: body.slice(m.index, m.index + 60) }));
