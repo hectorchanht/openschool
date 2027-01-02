@@ -153,7 +153,7 @@ test('build-icons: the command writes exactly the committed icon pixels', () => 
   const r = node([join(repo, 'scripts/build-icons.mjs')]);
   assert.equal(r.status, 0, r.stderr);
   const made = readdirSync(repo).filter((f) => f.endsWith('.png'));
-  assert.deepEqual(made.sort(), ['apple-touch-icon.png', 'icon-192.png', 'icon-512-maskable.png', 'icon-512.png']);
+  assert.deepEqual(made.sort(), ['apple-touch-icon.png', 'favicon-32.png', 'icon-192.png', 'icon-512-maskable.png', 'icon-512.png']);
   // Compare unpacked pixels: zlib versions may pack the same pixels differently.
   const pixels = (f) => { const b = readFileSync(f); return [b.subarray(0, 33), inflateSync(b.subarray(41, 41 + b.readUInt32BE(33)))]; };
   for (const f of made) {
